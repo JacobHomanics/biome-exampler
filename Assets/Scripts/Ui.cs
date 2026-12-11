@@ -30,7 +30,7 @@ public static class Ui
 
     public static void Begin()
     {
-        Scale = Mathf.Clamp(Mathf.Min(Screen.width / RefW, Screen.height / RefH), 0.75f, 3f);
+        Scale = Mathf.Clamp(Mathf.Min(Screen.width / RefW, Screen.height / RefH), 0.75f, 6f);
         W = Screen.width / Scale; H = Screen.height / Scale;
         GUI.matrix = Matrix4x4.Scale(new Vector3(Scale, Scale, 1f));
     }

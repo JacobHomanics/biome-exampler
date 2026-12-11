@@ -24,8 +24,9 @@ public static class WebBuild
         PlayerSettings.WebGL.debugSymbolMode = WebGLDebugSymbolMode.Off;
         PlayerSettings.WebGL.dataCaching = true;
         PlayerSettings.WebGL.initialMemorySize = 512;
-        PlayerSettings.defaultWebScreenWidth = 1280;
-        PlayerSettings.defaultWebScreenHeight = 720;
+        PlayerSettings.WebGL.template = "PROJECT:Responsive";   // canvas fills the page/frame instead of a fixed 1280x720
+        PlayerSettings.defaultWebScreenWidth = 960;
+        PlayerSettings.defaultWebScreenHeight = 540;
         UnityEditor.WebGL.UserBuildSettings.codeOptimization = UnityEditor.WebGL.WasmCodeOptimization.DiskSizeLTO;
         AddAlwaysIncludedShaders("Universal Render Pipeline/Lit", "Universal Render Pipeline/Unlit",
             "Universal Render Pipeline/Particles/Unlit", "Standard");
