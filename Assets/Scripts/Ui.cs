@@ -92,7 +92,14 @@ public static class Ui
         int key = size * 1000 + (bold ? 100 : 0) + (int)align;
         if (styles.TryGetValue(key, out var s)) return s;
         if (font == null)
+        {
+            // Web players have no OS fonts, so fall back to Unity's built-in font there (and if no OS font is found).
+#if !UNITY_WEBGL || UNITY_EDITOR
             font = Font.CreateDynamicFontFromOSFont(new[] { "SF Pro Text", "Helvetica Neue", "Segoe UI", "Arial" }, 14);
+            if (font == null || font.fontNames == null || font.fontNames.Length == 0) font = null;
+#endif
+            if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        }
         s = new GUIStyle(GUI.skin.label)
         {
             font = font, fontSize = size, fontStyle = bold ? FontStyle.Bold : FontStyle.Normal,
