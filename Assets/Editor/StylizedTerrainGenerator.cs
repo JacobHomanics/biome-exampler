@@ -339,7 +339,7 @@ public static class PlayerSpawner
 public static class MonsterSpawner
 {
     [MenuItem("Tools/Scatter Monsters")]
-    public static void Scatter() => Scatter(30);
+    public static void Scatter() => Scatter(80);
 
     public static void Scatter(int count)
     {
@@ -353,12 +353,12 @@ public static class MonsterSpawner
         // Three monster kinds, from weak to tough.
         var kinds = new[]
         {
-            (name: "Slime",  col: new Color(0.45f, 0.85f, 0.35f), size: 2.0f, hp: 200f,  dmg: 5f),
-            (name: "Murk",   col: new Color(0.55f, 0.30f, 0.75f), size: 2.7f, hp: 350f,  dmg: 9f),
-            (name: "Brute",  col: new Color(0.80f, 0.30f, 0.20f), size: 3.8f, hp: 600f, dmg: 15f),
+            (name: "Slime",  col: new Color(0.45f, 0.85f, 0.35f), size: 2.8f, hp: 200f,  dmg: 5f),
+            (name: "Murk",   col: new Color(0.55f, 0.30f, 0.75f), size: 3.8f, hp: 350f,  dmg: 9f),
+            (name: "Brute",  col: new Color(0.80f, 0.30f, 0.20f), size: 5.3f, hp: 600f, dmg: 15f),
         };
         int placed = 0;
-        for (int i = 0; i < 5000 && placed < count; i++)
+        for (int i = 0; i < 40000 && placed < count; i++)
         {
             float u = Random.Range(0.15f, 0.85f), v = Random.Range(0.15f, 0.85f);
             float ht = d.GetInterpolatedHeight(u, v) / d.size.y;
@@ -367,11 +367,11 @@ public static class MonsterSpawner
             if (player && Vector3.Distance(pos, player.transform.position) < 40f) continue; // safe start
             pos.y = t.SampleHeight(pos) + tp.y;
             bool tooClose = false;
-            foreach (Transform o in parent) if (Vector3.Distance(o.position, pos) < 25f) { tooClose = true; break; }
+            foreach (Transform o in parent) if (Vector3.Distance(o.position, pos) < 15f) { tooClose = true; break; }
             if (tooClose) continue;
 
             // Tougher kinds further from the player's start.
-            float far = player ? Vector3.Distance(pos, player.transform.position) / 500f : 0.5f;
+            float far = player ? Vector3.Distance(pos, player.transform.position) / 750f : 0.5f;
             int k = Mathf.Clamp((int)(far * 3f + Random.Range(-0.6f, 0.6f)), 0, 2);
             Build(kinds[k].name, kinds[k].col, kinds[k].size, kinds[k].hp, kinds[k].dmg, pos, parent);
             placed++;

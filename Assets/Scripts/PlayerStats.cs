@@ -199,7 +199,7 @@ public class PlayerStats : MonoBehaviour
 
     void DrawPane()
     {
-        const float pad = 16, row = 22;
+        const float pad = 14, row = 20;
         var rows = new List<(string label, string value, Color color, string section)>();
         void Row(string l, string v, Color c = default) => rows.Add((l, v, c == default ? Ui.Text : c, null));
         void Section(string s) => rows.Add((null, null, default, s));
@@ -240,8 +240,9 @@ public class PlayerStats : MonoBehaviour
         }
 
         // Lay the rows out in as many columns as the screen height needs, breaking only between rows.
-        const float colW = 300, colGap = 22, footer = 26;
-        float top = pad + 34, limit = Ui.H - 142 - 16 - pad - footer;
+        const float colW = 266, colGap = 18, footer = 24;
+        // Stay above the action bar (bottom ~90px of the screen); the columns widen only as far as needed.
+        float top = pad + 30, limit = Ui.H - 136 - 92 - pad - footer;
         var colOf = new int[rows.Count]; var yOf = new float[rows.Count];
         int col = 0; float yy = top, maxY = top;
         for (int i = 0; i < rows.Count; i++)
@@ -256,7 +257,7 @@ public class PlayerStats : MonoBehaviour
         int cols = col + 1;
         float w = pad * 2 + cols * colW + (cols - 1) * colGap;
         float h = maxY + footer + pad;
-        var box = new Rect(16, 142, w, h);
+        var box = new Rect(16, 136, w, h);
         Ui.Panel(box, 14);
         float x0 = box.x + pad, iw = colW;
         Ui.Label(new Rect(x0, box.y + pad, w, 24), "Character", 18, Ui.Text, true);

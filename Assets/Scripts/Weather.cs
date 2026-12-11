@@ -608,6 +608,7 @@ public class Weather : MonoBehaviour
     void OnGUI()
     {
         Ui.Begin();
+        GUI.depth = -4;   // the dropdown sits above the Character pane
         // Weather control, top right under the buffs: a pill showing the active weather, opening a dropdown.
         var cur = BaseOf(type);
         var r = new Rect(Ui.W - 16 - 250, 84, 250, 34);
@@ -624,10 +625,12 @@ public class Weather : MonoBehaviour
         // Keep the toggles in step with the active weather (e.g. after pressing T).
         if (cur != Base.Clear && cur != Base.Drought && cur != Base.Rainbow) { optHeavy = Heavy; optLightning = Thunder; }
 
-        const float pad = 10, rowH = 32;
+        // Compact rows on short screens so the dropdown fits under the pill at 960x540.
+        float rowH = Ui.H < 640 ? 25 : 32, tgH = Ui.H < 640 ? 28 : 34;
+        const float pad = 10;
         int toggles = cur == Base.Clear || cur == Base.Drought || cur == Base.Rainbow ? 0 : cur == Base.Rain ? 2 : 1;
-        float h = pad + 20 + BaseNames.Length * (rowH + 2) + (toggles > 0 ? 12 + toggles * 34 : 0)
-                  + 12 + 34 + (autoChange ? 18 : 0) + pad;
+        float h = pad + 20 + BaseNames.Length * (rowH + 2) + (toggles > 0 ? 12 + toggles * tgH : 0)
+                  + 12 + tgH + (autoChange ? 16 : 0) + pad;
         var box = new Rect(r.x, r.yMax + 8, r.width, h);
         Ui.Panel(box, 14);
         float x = box.x + pad, y = box.y + pad, iw = box.width - pad * 2;
@@ -645,9 +648,9 @@ public class Weather : MonoBehaviour
         if (toggles > 0)
         {
             y += 4; Ui.Divider(x, y, iw); y += 8;
-            bool hv = Ui.Switch(new Rect(x, y, iw, 30), "Heavy", optHeavy); y += 34;
+            bool hv = Ui.Switch(new Rect(x, y, iw, 26), "Heavy", optHeavy); y += tgH;
             bool lg = optLightning;
-            if (cur == Base.Rain) { lg = Ui.Switch(new Rect(x, y, iw, 30), "Lightning", optLightning); y += 34; }
+            if (cur == Base.Rain) { lg = Ui.Switch(new Rect(x, y, iw, 26), "Lightning", optLightning); y += tgH; }
             if (hv != optHeavy || lg != optLightning)
             {
                 optHeavy = hv; optLightning = lg;
@@ -657,7 +660,7 @@ public class Weather : MonoBehaviour
 
         // Automatic weather: picks something new at random every autoInterval seconds.
         y += 4; Ui.Divider(x, y, iw); y += 8;
-        bool auto = Ui.Switch(new Rect(x, y, iw, 30), "Auto-change", autoChange); y += 34;
+        bool auto = Ui.Switch(new Rect(x, y, iw, 26), "Auto-change", autoChange); y += tgH;
         if (auto != autoChange) { autoChange = auto; autoTimer = autoInterval; }
         if (autoChange)
             Ui.Label(new Rect(x + 10, y - 6, iw, 16), $"Random every {autoInterval:0}s · next in {Mathf.CeilToInt(autoTimer)}s", 11, Ui.Dim, false, TextAnchor.MiddleLeft, false);

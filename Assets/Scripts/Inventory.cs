@@ -70,6 +70,7 @@ public class Inventory : MonoBehaviour
     void OnGUI()
     {
         Ui.Begin();
+        GUI.depth = -5;   // the bag draws above the Character pane when both are open
         var bag = new Rect(148, 104, 100, 30);
         if (Ui.Button(bag, "Bag", Open, 13)) Open = !Open;
         Ui.KeyCap(new Rect(bag.xMax - 26, bag.y + 7, 16, 16), "B");

@@ -21,9 +21,9 @@ public static class Ui
     public static readonly Color Mana = new Color(0.30f, 0.52f, 1f);
 
     // ---- Resolution scaling ----------------------------------------------------
-    // The HUD is laid out for a 1280x720 "virtual" screen. Every OnGUI calls Ui.Begin(), which scales the GUI
+    // The HUD is laid out for a 960x540 "virtual" screen. Every OnGUI calls Ui.Begin(), which scales the GUI
     // matrix to fit the real window and exposes the virtual size (Ui.W / Ui.H) for edge and centre anchoring.
-    public const float RefW = 1280f, RefH = 720f;
+    public const float RefW = 960f, RefH = 540f;
     public static float Scale { get; private set; } = 1f;
     public static float W { get; private set; } = RefW;
     public static float H { get; private set; } = RefH;
